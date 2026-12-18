@@ -100,30 +100,32 @@ def make_fig1() -> None:
 
     ts = [i / 400.0 for i in range(401)]
     vals = [float(eval_poly_neg_mp(h67, mp.mpf(t))) for t in ts]
+    rhs_curve = [float((mp.mpf(1) - mp.mpf(t)) ** 786) for t in ts]
     ax2.axhline(0.0, color="#444444", linewidth=0.9, linestyle="-")
-    ax2.plot(ts, vals, color="#1f4e79", linewidth=1.8, label=r"$h_{6,7}(-t)$")
-    ax2.fill_between(ts, 0.0, vals, where=[v > 0 for v in vals], color="#f7c8c8", alpha=0.55, label=r"$h_{6,7}(-t) > 0$ obstruction window")
+    ax2.plot(ts, vals, color="#1f4e79", linewidth=1.8, label=r"$h^{\mathrm{Ver}}_{6,7}(-t)$")
+    ax2.fill_between(ts, rhs_curve, vals, where=[v > r for v, r in zip(vals, rhs_curve)],
+                     color="#f7c8c8", alpha=0.55, label=r"$h^{\mathrm{Ver}}_{6,7}(-t) > (1-t)^{786}$")
     ax2.scatter([float(t_star)], [float(h_star)], color="#a61c1c", s=45, zorder=5,
                 label=rf"Phase point $t_* \approx {float(t_star):.4f}$")
     ax2.annotate(
-        rf"$h_{{6,7}}(-t_*) \approx {float(h_star):.1f} > 1$",
+        rf"$h^{{\mathrm{{Ver}}}}_{{6,7}}(-t_*) \approx {float(h_star):.1f} > 1$",
         xy=(float(t_star), float(h_star)),
         xytext=(0.14, 720.0),
         arrowprops=dict(arrowstyle="->", color="#a61c1c", lw=1.1),
         fontsize=8.5, color="#700f0f", fontweight="bold",
     )
     ax2.annotate(
-        r"$h_{6,7}(-1) = -521 < 0$",
+        r"$h^{\mathrm{Ver}}_{6,7}(-1) = -521 < 0$",
         xy=(1.0, -521.0),
-        xytext=(0.56, -480.0),
+        xytext=(0.54, -480.0),
         arrowprops=dict(arrowstyle="->", color="#333333", lw=1.0),
         fontsize=8.2, color="#222222",
     )
     ax2.set_xlim(0.0, 1.02)
     ax2.set_ylim(-600, 950)
     ax2.set_xlabel(r"Evaluation point $t \in [0, 1]$", fontsize=10)
-    ax2.set_ylabel(r"$h_{6,7}(-t)$", fontsize=10)
-    ax2.set_title(r"(b) Sign oscillation of $h_{6,7}(-t)$ ($C = 786$, $N_0 = 121$)", fontsize=10.5)
+    ax2.set_ylabel(r"$h^{\mathrm{Ver}}_{6,7}(-t)$", fontsize=10)
+    ax2.set_title(r"(b) Sign oscillation of $h^{\mathrm{Ver}}_{6,7}(-t)$ ($C = 786$, $N_0 = 121$)", fontsize=10.5)
     ax2.legend(loc="lower left", fontsize=7.6, framealpha=0.95)
     ax2.grid(True, alpha=0.25)
 
@@ -207,11 +209,11 @@ def make_fig2() -> None:
             ys_m.append(float(eval_poly_neg_mp(vzf.h_segre(m_fixed, n_val), t)))
         xs_m = [n_val for n_val, yv in zip(ns, ys_m) if yv is not None]
         ys_c = [yv for yv in ys_m if yv is not None]
-        ax2.plot(xs_m, ys_c, color=col, marker=mk, markersize=3.5, linewidth=1.4, label=rf"$h_{{{m_fixed},n}}(-10/C)$")
+        ax2.plot(xs_m, ys_c, color=col, marker=mk, markersize=3.5, linewidth=1.4, label=rf"$h^{{\mathrm{{Seg}}}}_{{{m_fixed},n}}(-10/C)$")
 
     diag_n = list(range(5, 26))
     diag_y = [float(eval_poly_neg_mp(vzf.h_segre(k, k), mp.mpf(10) / ((k - 1) ** 2))) for k in diag_n]
-    ax2.plot(diag_n, diag_y, color="#a61c1c", marker="d", markersize=3.8, linewidth=1.6, label=r"Diagonal $h_{n,n}(-10/C)$")
+    ax2.plot(diag_n, diag_y, color="#a61c1c", marker="d", markersize=3.8, linewidth=1.6, label=r"Diagonal $h^{\mathrm{Seg}}_{n,n}(-10/C)$")
 
     j0 = float(mp.besselj(0, 2 * mp.sqrt(10)))
     ax2.axhline(j0, color="#666666", linestyle=":", linewidth=1.2, label=rf"$J_0(2\sqrt{{10}}) \approx {j0:.4f}$")

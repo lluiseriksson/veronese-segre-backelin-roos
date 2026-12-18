@@ -315,7 +315,7 @@ def verify_exact_rational_proof_bounds() -> dict:
             assert hm1 > 0
 
     # 3. Rational inequalities in Veronese Case 2b tail bound (all exact Fraction!)
-    # pi < 63/20 = 3.15 => pi^2 < 3969/400 < 10 and pi^5 < (63/20)^5 < 310
+    # pi < 22/7 => pi^2 < 484/49 < 10 and pi^5 < (22/7)^5 < 310
     pi_hi = Fraction(22, 7)
     assert pi_hi ** 2 < Fraction(10)
     assert pi_hi ** 5 < Fraction(310)
@@ -340,7 +340,7 @@ def verify_exact_rational_proof_bounds() -> dict:
     assert Fraction(5, 8) + Fraction(4, 5) == Fraction(57, 40)
     assert Fraction(57, 40) ** 5 > 5
     assert Fraction(5, 8) * (Fraction(57, 40) ** 4) > 1
-    # Check 2/(5*pi) > 1/8  <=>  pi < 16/5 = 3.2 (true since pi < 63/20 < 16/5)
+    # Check 2/(5*pi) > 1/8  <=>  pi < 16/5 = 3.2 (true since pi < 22/7 < 16/5)
     assert pi_hi < Fraction(16, 5)
     # Check sqrt(3)/2 > 4/5  <=>  3/4 > 16/25  <=>  75 > 64
     assert Fraction(3, 4) > Fraction(16, 25)

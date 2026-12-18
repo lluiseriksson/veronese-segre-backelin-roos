@@ -82,8 +82,9 @@ def test_segre_hyperbola_boundary_sharpness():
 
 def test_adversarial_negative_control_bernstein_y_perturbation():
     """
-    Adversarial control: perturbing y = 10 to y = 2 (below first Bessel zero)
-    MUST fail positivity at (0, 0) since S_7(0, 0; y=2) = sum (-1)^j 2^j/(j!)^2 < 0.
+    Adversarial control: perturbing y = 10 to y = 2 (where 2*sqrt(2) lies between
+    the first two positive zeros of J_0, giving J_0(2*sqrt(2)) < 0) MUST fail
+    positivity at (0, 0) since S_7(0, 0; y=2) = sum (-1)^j 2^j/(j!)^2 < 0.
     """
     y_bad = Fraction(2)
     s00 = sum(((-1) ** j) * (y_bad ** j) / Fraction(vzf.factorial(j) ** 2) for j in range(8))

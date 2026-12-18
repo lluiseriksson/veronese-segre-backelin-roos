@@ -16,7 +16,7 @@
   linkcolor=blue!60!black,
   citecolor=green!45!black,
   urlcolor=blue!60!black,
-  pdftitle={Resolution of the Conca-Iyengar-Nguyen-Romer Conjecture on the Backelin-Roos Property of Veronese Subrings and Segre Products},
+  pdftitle={Resolution of the Conca-Iyengar-Nguyen-Romer Conjecture on the Backelin-Roos Property of Veronese Subrings and its Segre Counterpart},
   pdfauthor={Lluis Eriksson}
 }
 
@@ -34,7 +34,7 @@
 \DeclareMathOperator{\chara}{char}
 \DeclareMathOperator{\RePart}{Re}
 
-\title{\textbf{Resolution of the Conca-Iyengar-Nguyen-R\"omer Conjecture on the Backelin-Roos Property of Veronese Subrings and Segre Products}}
+\title{\textbf{Resolution of the Conca-Iyengar-Nguyen-R\"omer Conjecture on the Backelin-Roos Property of Veronese Subrings and its Segre Counterpart}}
 \author{Lluis Eriksson\\
 \small Independent Researcher, \texttt{editor@airr.science}}
 \date{December 2026}
@@ -43,21 +43,21 @@
 \maketitle
 
 \begin{abstract}
-Conca, Iyengar, Nguyen, and R\"omer (\emph{Acta Math. Vietnam.} 40 (2015), 353-374) identified the Veronese subrings $S^{(c)} = k[x_1,\dots,x_n]^{(c)}$ with $(n-3)(c-1) \le 3$ and the two-factor Segre products $S_{m,n} = k[x_1,\dots,x_m] \# k[y_1,\dots,y_n]$ ($1 \le m \le n$) with $(m-2)(n-3) \le 2$ as algebras having the Backelin-Roos property over an algebraically closed field $k$ of characteristic zero, and conjectured that these lists are complete. They also observed empirically that every Veronese subring outside the list appears to fail their Hilbert-series non-negativity criterion, namely that the formal power series $F_R(z) = 1 - h_R(-z)/(1-z)^{\codim R}$ must have non-negative coefficients.
+Conca, Iyengar, Nguyen, and R\"omer (\emph{Acta Math. Vietnam.} 40 (2015), 353-374) identified the Veronese subrings $S^{(c)} = k[x_1,\dots,x_n]^{(c)}$ with $(n-3)(c-1) \le 3$ and the two-factor Segre products $S_{m,n} = k[x_1,\dots,x_m] \# k[y_1,\dots,y_n]$ ($1 \le m \le n$) with $(m-2)(n-3) \le 2$ as algebras having the Backelin-Roos property over an algebraically closed field $k$ of characteristic zero. They conjectured that their Veronese list is complete, observed empirically that every Veronese subring outside the list appears to violate their Hilbert-series non-negativity criterion (that $F_R(z) = 1 - h_R(-z)/(1-z)^{\codim R}$ must have non-negative coefficients), and noted that the same obstruction mechanism applies to Segre products.
 
-We prove this Hilbert-series conjecture unconditionally for all integers $n, c \ge 1$ and all integers $1 \le m \le n$, establishing both directions by elementary methods:
+We prove this Hilbert-series equivalence unconditionally for all integers $n, c \ge 1$ and all integers $1 \le m \le n$, establishing both directions by elementary methods:
 \begin{enumerate}[label=(\roman*),nosep]
-  \item $F_{S^{(c)}}(z)$ has all non-negative coefficients if and only if $(n-3)(c-1) \le 3$;
-  \item $F_{S_{m,n}}(z)$ has all non-negative coefficients if and only if $(m-2)(n-3) \le 2$.
+  \item $F^{\mathrm{Ver}}_{n,c}(z)$ has all non-negative coefficients if and only if $(n-3)(c-1) \le 3$;
+  \item $F^{\mathrm{Seg}}_{m,n}(z)$ has all non-negative coefficients if and only if $(m-2)(n-3) \le 2$.
 \end{enumerate}
-The key mechanism is a real-evaluation criterion: if every coefficient of $F_R(z)$ is non-negative, then $h_R(-t) \le (1-t)^{\codim R}$ for every $t \in [0, 1)$ and $h_R(-1) \le 0$ whenever $\codim R \ge 1$. Even when $h_R(-1) \le 0$, interior sign oscillations of $h_R(-t)$ violate this bound. For Veronese subrings with $n(c-1) \ge 4c$, evaluating the exact multisection formula at the phase-aligned point $u_* = \sin(2\pi k/n)/\sin(\pi/c + 2\pi k/n)$ with $k = \lfloor n(c-1)/(4c)\rfloor$ yields $h_{n,c}(-u_*^c) > 1 \ge (1-u_*^c)^{\codim S^{(c)}}$ uniformly in every dimension. For Segre products with $4 \le m \le n$ and $(m,n) \neq (4,4)$, evaluating at $t_* = 10/((m-1)(n-1))$ and truncating at degree $7$ reduces the inequality to a bidegree-$(6,6)$ Bernstein certificate with minimum coefficient $461/2646 > 1/11 > (1-t_*)^{(m-1)(n-1)}$. Combining these theorems with the results of Backelin-Fr\"oberg (1985) and Conca-Iyengar-Nguyen-R\"omer (2015) settles the completeness conjecture in full: over any field of arbitrary characteristic, no Veronese subring with $(n-3)(c-1) > 3$ and no Segre product with $(m-2)(n-3) > 2$ has the Backelin-Roos property; over an algebraically closed field of characteristic zero, these hyperbolas give exact necessary and sufficient characterizations (and for $c = 2$, $n \le 6$ is exact over every field). All algebraic, combinatorial, and Bernstein steps are additionally verified by exact zero-float rational scripts, 50-digit arithmetic, and a pure-\texttt{Init} Lean 4.36.0 formalization.
+The key mechanism is a real-evaluation criterion: if every coefficient of $F_R(z)$ is non-negative, then $h_R(-t) \le (1-t)^{\codim R}$ for every $t \in [0, 1)$ and $h_R(-1) \le 0$ whenever $\codim R \ge 1$. Even when $h_R(-1) \le 0$, interior sign oscillations of $h_R(-t)$ violate this bound. For Veronese subrings with $n(c-1) \ge 4c$, evaluating the exact multisection formula at the phase-aligned point $u_* = \sin(2\pi k/n)/\sin(\pi/c + 2\pi k/n)$ with $k = \lfloor n(c-1)/(4c)\rfloor$ yields $h^{\mathrm{Ver}}_{n,c}(-u_*^c) > 1 \ge (1-u_*^c)^{\codim S^{(c)}}$ uniformly in every dimension. For Segre products with $4 \le m \le n$ and $(m,n) \neq (4,4)$, evaluating at $t_* = 10/((m-1)(n-1))$ and truncating at degree $7$ reduces the inequality to a bidegree-$(6,6)$ Bernstein certificate with minimum coefficient $461/2646 > 1/11 > (1-t_*)^{(m-1)(n-1)}$. Combining these theorems with Backelin-Fr\"oberg (1985) and Conca-Iyengar-Nguyen-R\"omer (2015) settles the completeness conjecture in full: over any field of arbitrary characteristic, no Veronese subring with $(n-3)(c-1) > 3$ and no Segre product with $(m-2)(n-3) > 2$ has the Backelin-Roos property; over an algebraically closed field of characteristic zero, these hyperbolas give exact necessary and sufficient characterizations (and for $c = 2$, $n \le 6$ is exact over every field). Selected algebraic and combinatorial identities, integer inequalities, and the complete denominator-cleared Bernstein certificate are formalized in pure-\texttt{Init} Lean 4.36.0; exact rational scripts, high-precision calculations, and automated tests provide additional verification.
 \end{abstract}
 
 \section{Introduction}
 
 Let $k$ be a field and let $R = \bigoplus_{i \ge 0} R_i$ be a standard graded $k$-algebra with $R_0 = k$. A central question in homological commutative algebra is determining when every finitely generated graded $R$-module has a rational Poincar\'e series with a common denominator (the ``good'' property of Roos \cite{Roos05}). One of the strongest structural mechanisms guaranteeing this property is the \emph{Backelin-Roos property}: $R$ is said to have the Backelin-Roos property if there exist a standard graded complete intersection $Q$ and a surjective Golod homomorphism $Q \to R$ \cite{BR86,CINR15}. When $R$ is Koszul and has the Backelin-Roos property, every finitely generated graded $R$-module has finite linearity defect (so $R$ is \emph{absolutely Koszul} in the sense of Herzog and Iyengar \cite{HI05}), and hence a rational Poincar\'e series with a universal denominator.
 
-In their foundational study \cite{CINR15}, Conca, Iyengar, Nguyen, and R\"omer investigated which Veronese subrings $S^{(c)} = k[x_1,\dots,x_n]^{(c)}$ ($n, c \ge 1$) and which two-factor Segre products $S_{m,n} = k[x_1,\dots,x_m] \# k[y_1,\dots,y_n]$ ($1 \le m \le n$) possess the Backelin-Roos property. Using general hyperplane sections and Gorenstein Artinian reductions of socle degree $3$, they proved that over an algebraically closed field $k$ of characteristic $0$:
+In their foundational study \cite{CINR15}, Conca, Iyengar, Nguyen, and R\"omer investigated which Veronese subrings $S^{(c)} = \bigoplus_{m \ge 0} S_{mc}$ of the standard graded polynomial ring $S = k[x_1,\dots,x_n]$ (regraded so that $(S^{(c)})_m = S_{mc}$, with $n, c \ge 1$) and which two-factor Segre products $S_{m,n} = k[x_1,\dots,x_m] \# k[y_1,\dots,y_n]$ ($1 \le m \le n$) possess the Backelin-Roos property. Using general hyperplane sections and Gorenstein Artinian reductions of socle degree $3$, they proved that over an algebraically closed field $k$ of characteristic $0$:
 \begin{itemize}[nosep]
   \item $S^{(c)}$ has the Backelin-Roos property whenever $c = 1$, or $n \le 3$, or $(n = 4, c \le 4)$, or $(n \le 6, c = 2)$ (\cite[Corollary~5.4]{CINR15}, and over any field $k$ when $c = 2$ by \cite[Corollary~5.6]{CINR15});
   \item $S_{m,n}$ ($1 \le m \le n$) has the Backelin-Roos property whenever $m \le 2$, or $(m = 3, n \le 5)$, or $(m,n) = (4,4)$ (\cite[Proposition~5.9]{CINR15}).
@@ -73,45 +73,45 @@ while for integers $1 \le m \le n$, the positive Segre list is defined by the in
   (m - 2)(n - 3) \le 2.
 \end{equation}
 
-On the negative side, Conca, Iyengar, Nguyen, and R\"omer proved a general numerical obstruction (\cite[Proposition~3.12]{CINR15}, numbered Proposition~3.11 in \texttt{arXiv:1411.7938v1}): if $R$ is a standard graded Koszul $k$-algebra with the Backelin-Roos property, codimension $C = \codim R$, and $h$-polynomial $h_R(z)$, then the formal power series
+On the negative side, Conca, Iyengar, Nguyen, and R\"omer proved a general numerical obstruction (\cite[Proposition~3.12]{CINR15}): if $R$ is a standard graded Koszul $k$-algebra with the Backelin-Roos property, codimension $C = \codim R$, and $h$-polynomial $h_R(z)$, then the formal power series
 \begin{equation}
   \label{eq:F-series}
   F_R(z) := 1 - \frac{h_R(-z)}{(1 - z)^C} = \sum_{N=0}^{\infty} b_N(R)\, z^N \in \mathbb{Z}[[z]]
 \end{equation}
-must have all coefficients $b_N(R) \ge 0$. In particular, when $R$ is not a complete intersection, $h_R(-1) \le 0$ (\cite[Corollary~3.13]{CINR15}, Corollary~3.12 in \texttt{arXiv:1411.7938v1}). Using $h_R(-1) > 0$, they ruled out the minimal boundary cases $(n,c) \in \{(7,2), (5,3), (5,4)\} \cup \{(4,c) : c \ge 5\}$ (\cite[Lemma~5.7]{CINR15}) and $(m,n) \in \{(3,6), (4,5)\}$. Because every other excluded pair contains one of these minimal pairs as an algebra retract, they conjectured in the abstract and Remark~5.8 of \cite{CINR15} that their positive list of Veronese subrings with the Backelin-Roos property is complete (and remarked that the same mechanism applies to Segre products). However, whether the Backelin-Roos property passes to algebra retracts (\cite[Question~3.10]{CINR15}) remained open, and $h_R(-1)$ itself fails to stay positive outside the list: for example, $h_{6,7}(-1) = -521 < 0$, although direct series expansion still produces a negative coefficient $b_{121} \approx -1.5994 \times 10^{152}$ in \eqref{eq:F-series}. This led Conca, Iyengar, Nguyen, and R\"omer to conjecture further (\cite[Remark~5.8]{CINR15}) that the only Veronese algebras satisfying the power-series non-negativity condition of \cite[Proposition~3.12]{CINR15} are those in \eqref{eq:ver-hyperbola}.
+must have all coefficients $b_N(R) \ge 0$. As a consequence (\cite[Corollary~3.13]{CINR15}), if $R$ is not a complete intersection and $h_R(z) = (1 + z)^s g(z)$ with $g(-1) \neq 0$, then $g(-1) < 0$; in particular, $h_R(-1) \le 0$. Using the elementary inequality $h_R(-1) > 0$, they ruled out the minimal boundary cases $(n,c) \in \{(7,2), (5,3), (5,4)\} \cup \{(4,c) : c \ge 5\}$ (\cite[Lemma~5.7]{CINR15}) and $(m,n) \in \{(3,6), (4,5)\}$. Because every other excluded pair contains one of these minimal pairs as an algebra retract, they conjectured in the abstract of \cite{CINR15} that their positive list of Veronese subrings with the Backelin-Roos property is complete, and noted after \cite[Proposition~5.9]{CINR15} that the same retract argument applies to Segre products. However, whether the Backelin-Roos property passes to algebra retracts (\cite[Question~3.11]{CINR15}) remained open, and even the full residual obstruction of \cite[Corollary~3.13]{CINR15} fails to detect pairs where $h_R(-1) < 0$ (so $s = 0$ and $g(-1) = h_R(-1) < 0$): for instance, $h^{\mathrm{Ver}}_{6,7}(-1) = -521 < 0$, although direct series expansion still produces a negative coefficient $b_{121} \approx -1.5994 \times 10^{152}$ in \eqref{eq:F-series}. This led Conca, Iyengar, Nguyen, and R\"omer to remark (\cite[Remark~5.8]{CINR15}) that computational evidence suggests the only Veronese algebras satisfying \cite[Proposition~3.12]{CINR15} are those in \eqref{eq:ver-hyperbola}.
 
-Subsequently, Nguyen \cite{Ngu18} introduced a syzygy-propagation criterion combined with Macaulay2 searches to classify \emph{absolutely Koszul} Segre products in characteristic $0$ and rule out absolute Koszulness for Veronese subrings with $c = 2$ ($n \ge 7$), $c \in \{3,4\}$ ($n \ge 5$), and $c = 5$ ($n \ge 4$) in characteristic $0$. The infinite family $n \ge 4, c \ge 6$ remained open for both absolute Koszulness and the Backelin-Roos property, as did the Backelin-Roos obstruction in positive characteristic and the full Hilbert-series conjecture of \cite[Remark~5.8]{CINR15} for both Veronese subrings and Segre products.
+Subsequently, Nguyen \cite{Ngu18} introduced a syzygy-propagation criterion combined with Macaulay2 searches to classify \emph{absolutely Koszul} Segre products in characteristic $0$ (\cite[Theorem~1.5]{Ngu18}) and rule out absolute Koszulness for Veronese subrings with $c = 2$ ($n \ge 7$), $c \in \{3,4\}$ ($n \ge 5$), and $c = 5$ ($n \ge 4$) in characteristic $0$ (\cite[Theorem~1.4]{Ngu18}), leaving $n \ge 4, c \ge 6$ open for absolute Koszulness. For the Backelin-Roos property, while \cite{CINR15} had already excluded the boundary family $(4, c \ge 5)$ and isolated examples such as $(6, 7)$, a general classification across the remaining excluded $(n, c)$ region (and in arbitrary characteristic), as well as the full Hilbert-series characterization of \cite[Remark~5.8]{CINR15} and its Segre counterpart, remained unresolved.
 
 \subsection*{Main results}
 
-In this paper we completely resolve the Conca-Iyengar-Nguyen-R\"omer completeness conjecture and the Hilbert-series obstruction conjecture of \cite[Remark~5.8]{CINR15} for all Veronese subrings and all two-factor Segre products, bypassing the open algebra-retract question entirely and working uniformly in every dimension and every characteristic.
+In this paper we completely resolve the Conca-Iyengar-Nguyen-R\"omer completeness conjecture for Veronese subrings, the Hilbert-series obstruction observation of \cite[Remark~5.8]{CINR15}, and the corresponding Segre-product classification, bypassing \cite[Question~3.11]{CINR15} entirely and working uniformly in every dimension and every characteristic.
 
-For integers $n, c \ge 1$, let $C_{n,c} = \binom{n+c-1}{c} - n$ and $h_{n,c}(z) = \sum_{i=0}^{n-1} h_i z^i$ be the codimension and $h$-polynomial of $S^{(c)} = k[x_1,\dots,x_n]^{(c)}$, where
+Throughout, for a polynomial $h(z) = \sum_{j=0}^{d} h_j z^j$, we adopt the convention $h_j = 0$ for all $j > d$. For integers $n, c \ge 1$, let $C^{\mathrm{Ver}}_{n,c} = \binom{n+c-1}{c} - n$ and $h^{\mathrm{Ver}}_{n,c}(z) = \sum_{i=0}^{n-1} h_i z^i$ be the codimension and $h$-polynomial of $S^{(c)} = k[x_1,\dots,x_n]^{(c)}$ (with standard regrading $(S^{(c)})_m = S_{mc}$), where
 \begin{equation}
   \label{eq:h-ver-def}
-  H_{S^{(c)}}(z) = \sum_{m=0}^{\infty} \binom{n - 1 + mc}{n - 1} z^m = \frac{h_{n,c}(z)}{(1 - z)^n},
+  H_{S^{(c)}}(z) = \sum_{m=0}^{\infty} \binom{n - 1 + mc}{n - 1} z^m = \frac{h^{\mathrm{Ver}}_{n,c}(z)}{(1 - z)^n},
   \qquad
   h_i = \sum_{j=0}^{i} (-1)^{i-j} \binom{n - 1 + jc}{n - 1} \binom{n}{i - j}.
 \end{equation}
-For integers $1 \le m \le n$, let $C^{\mathrm{Seg}}_{m,n} = (m-1)(n-1)$ and $h_{m,n}(z)$ be the codimension and $h$-polynomial of $S_{m,n} = k[x_1,\dots,x_m] \# k[y_1,\dots,y_n]$, where
+For integers $1 \le m \le n$, let $C^{\mathrm{Seg}}_{m,n} = (m-1)(n-1)$ and $h^{\mathrm{Seg}}_{m,n}(z)$ be the codimension and $h$-polynomial of $S_{m,n} = k[x_1,\dots,x_m] \# k[y_1,\dots,y_n]$, where
 \begin{align}
   \label{eq:h-seg-def}
-  H_{S_{m,n}}(z) &= \sum_{j=0}^{\infty} \binom{m - 1 + j}{m - 1}\binom{n - 1 + j}{n - 1} z^j = \frac{h_{m,n}(z)}{(1 - z)^{m+n-1}}, \notag\\
-  h_{m,n}(z) &= \sum_{i=0}^{m-1} \binom{m - 1}{i}\binom{n - 1}{i} z^i.
+  H_{S_{m,n}}(z) &= \sum_{j=0}^{\infty} \binom{m - 1 + j}{m - 1}\binom{n - 1 + j}{n - 1} z^j = \frac{h^{\mathrm{Seg}}_{m,n}(z)}{(1 - z)^{m+n-1}}, \notag\\
+  h^{\mathrm{Seg}}_{m,n}(z) &= \sum_{i=0}^{m-1} \binom{m - 1}{i}\binom{n - 1}{i} z^i.
 \end{align}
-Both $h_{n,c}(z)$ and $h_{m,n}(z)$, together with the codimensions $C_{n,c}$ and $C^{\mathrm{Seg}}_{m,n}$, are independent of the base field $k$.
+Both $h^{\mathrm{Ver}}_{n,c}(z)$ and $h^{\mathrm{Seg}}_{m,n}(z)$, together with the codimensions $C^{\mathrm{Ver}}_{n,c}$ and $C^{\mathrm{Seg}}_{m,n}$, are independent of the base field $k$.
 
 \begin{theorem}[Complete Hilbert-series characterization for Veronese subrings]
   \label{thm:veronese-main}
-  Let $n, c \ge 1$ be integers, and let $F^{\mathrm{Ver}}_{n,c}(z) = 1 - h_{n,c}(-z)/(1-z)^{C_{n,c}} \in \mathbb{Z}[[z]]$. Then every coefficient of $F^{\mathrm{Ver}}_{n,c}(z)$ is non-negative if and only if $(n - 3)(c - 1) \le 3$.
+  Let $n, c \ge 1$ be integers, and let $F^{\mathrm{Ver}}_{n,c}(z) = 1 - h^{\mathrm{Ver}}_{n,c}(-z)/(1-z)^{C^{\mathrm{Ver}}_{n,c}} \in \mathbb{Z}[[z]]$. Then every coefficient of $F^{\mathrm{Ver}}_{n,c}(z)$ is non-negative if and only if $(n - 3)(c - 1) \le 3$.
 \end{theorem}
 
 \begin{theorem}[Complete Hilbert-series characterization for Segre products]
   \label{thm:segre-main}
-  Let $1 \le m \le n$ be integers, and let $F^{\mathrm{Seg}}_{m,n}(z) = 1 - h_{m,n}(-z)/(1-z)^{(m-1)(n-1)} \in \mathbb{Z}[[z]]$. Then every coefficient of $F^{\mathrm{Seg}}_{m,n}(z)$ is non-negative if and only if $(m - 2)(n - 3) \le 2$.
+  Let $1 \le m \le n$ be integers, and let $F^{\mathrm{Seg}}_{m,n}(z) = 1 - h^{\mathrm{Seg}}_{m,n}(-z)/(1-z)^{(m-1)(n-1)} \in \mathbb{Z}[[z]]$. Then every coefficient of $F^{\mathrm{Seg}}_{m,n}(z)$ is non-negative if and only if $(m - 2)(n - 3) \le 2$.
 \end{theorem}
 
-Since $S^{(c)}$ and $S_{m,n}$ are standard graded Koszul algebras over every field $k$ by Backelin and Fr\"oberg \cite{BF85} (see also \cite{BM81}), combining Theorems~\ref{thm:veronese-main} and~\ref{thm:segre-main} with \cite[Proposition~3.12, Corollary~5.4, Corollary~5.6, and Proposition~5.9]{CINR15} yields the complete resolution of the Conca-Iyengar-Nguyen-R\"omer conjecture:
+Since $S^{(c)}$ and $S_{m,n}$ are standard graded Koszul algebras over every field $k$ by Backelin and Fr\"oberg \cite{BF85} (see also \cite{BM81}), combining Theorems~\ref{thm:veronese-main} and~\ref{thm:segre-main} with \cite[Proposition~3.12, Corollary~5.4, Corollary~5.6, and Proposition~5.9]{CINR15} yields the complete resolution of the Conca-Iyengar-Nguyen-R\"omer conjecture and its Segre counterpart:
 
 \begin{corollary}[Resolution of the Conca-Iyengar-Nguyen-R\"omer conjecture]
   \label{cor:br-classification}
@@ -222,11 +222,11 @@ We next collect the elementary positive-side coefficient identities needed for t
 \begin{proof}[Proof of the ``if'' direction of Theorem~\ref{thm:veronese-main}]
   Assume $(n - 3)(c - 1) \le 3$. By Lemma~\ref{lem:ver-hyperbola}, we verify every case directly via Lemma~\ref{lem:pos-identities}:
   \begin{itemize}[nosep]
-    \item $c = 1$ (any $n \ge 1$) or $n = 1$ (any $c \ge 1$): $C_{n,c} = 0$ and $h_{n,c}(z) = 1$, covered by Lemma~\ref{lem:pos-identities}(a).
-    \item $n = 2, c \ge 2$: $C_{2,c} = c - 1 \ge 1$ and $h_{2,c}(z) = 1 + (c - 1)z$, covered by Lemma~\ref{lem:pos-identities}(b).
-    \item $n = 3, c \ge 2$: $C_{3,c} = \binom{c+2}{2} - 3 = (c-1)(c+4)/2 \ge 3$ and $h_{3,c}(z) = 1 + C_{3,c} z + h_2 z^2$ where $h_2 = c^2 - 1 - C_{3,c} = (c-1)(c-2)/2$. Thus $D = C_{3,c} - 1 - h_2 = 3c - 4 \ge 2 > 0$, covered by Lemma~\ref{lem:pos-identities}(c).
-    \item $(n,c) \in \{(4,2), (5,2), (4,3)\}$: direct evaluation of \eqref{eq:h-ver-def} gives $h_{4,2}(z) = 1 + 6z + z^2$ ($C = 6, D = 4$), $h_{5,2}(z) = 1 + 10z + 5z^2$ ($C = 10, D = 4$), and $h_{4,3}(z) = 1 + 16z + 10z^2$ ($C = 16, D = 5$), all covered by Lemma~\ref{lem:pos-identities}(c).
-    \item $(n,c) \in \{(4,4), (6,2)\}$: direct evaluation of \eqref{eq:h-ver-def} gives $h_{4,4}(z) = 1 + 31z + 31z^2 + z^3$ ($C = 31$) and $h_{6,2}(z) = 1 + 15z + 15z^2 + z^3$ ($C = 15$), both covered by Lemma~\ref{lem:pos-identities}(d).
+    \item $c = 1$ (any $n \ge 1$) or $n = 1$ (any $c \ge 1$): $C^{\mathrm{Ver}}_{n,c} = 0$ and $h^{\mathrm{Ver}}_{n,c}(z) = 1$, covered by Lemma~\ref{lem:pos-identities}(a).
+    \item $n = 2, c \ge 2$: $C^{\mathrm{Ver}}_{2,c} = c - 1 \ge 1$ and $h^{\mathrm{Ver}}_{2,c}(z) = 1 + (c - 1)z$, covered by Lemma~\ref{lem:pos-identities}(b).
+    \item $n = 3, c \ge 2$: $C^{\mathrm{Ver}}_{3,c} = \binom{c+2}{2} - 3 = (c-1)(c+4)/2 \ge 3$ and $h^{\mathrm{Ver}}_{3,c}(z) = 1 + C^{\mathrm{Ver}}_{3,c} z + h_2 z^2$ where $h_2 = c^2 - 1 - C^{\mathrm{Ver}}_{3,c} = (c-1)(c-2)/2$. Thus $D = C^{\mathrm{Ver}}_{3,c} - 1 - h_2 = 3c - 4 \ge 2 > 0$, covered by Lemma~\ref{lem:pos-identities}(c).
+    \item $(n,c) \in \{(4,2), (5,2), (4,3)\}$: direct evaluation of \eqref{eq:h-ver-def} gives $h^{\mathrm{Ver}}_{4,2}(z) = 1 + 6z + z^2$ ($C = 6, D = 4$), $h^{\mathrm{Ver}}_{5,2}(z) = 1 + 10z + 5z^2$ ($C = 10, D = 4$), and $h^{\mathrm{Ver}}_{4,3}(z) = 1 + 16z + 10z^2$ ($C = 16, D = 5$), all covered by Lemma~\ref{lem:pos-identities}(c).
+    \item $(n,c) \in \{(4,4), (6,2)\}$: direct evaluation of \eqref{eq:h-ver-def} gives $h^{\mathrm{Ver}}_{4,4}(z) = 1 + 31z + 31z^2 + z^3$ ($C = 31$) and $h^{\mathrm{Ver}}_{6,2}(z) = 1 + 15z + 15z^2 + z^3$ ($C = 15$), both covered by Lemma~\ref{lem:pos-identities}(d).
   \end{itemize}
   Hence $b_N \ge 0$ for all $N \ge 0$ whenever $(n - 3)(c - 1) \le 3$.
 \end{proof}
@@ -248,14 +248,14 @@ We first record the exact partition of the obstructed region $(n - 3)(c - 1) > 3
   Since $(n - 3)(c - 1) > 3$, we have $c \ge 2$ and $n \ge 4$. If $n \ge 8$, then $n(c - 1) \ge 8(c - 1) = 4c + 4(c - 2) \ge 4c$. For $n = 7$, $7(c - 1) < 4c \iff 3c < 7 \iff c = 2$. For $n = 6$, $6(c - 1) < 4c \iff c = 2$, excluded by $(6-3)(2-1) = 3 \not> 3$. For $n = 5$, $5(c - 1) < 4c \iff c \le 4$, and $(5-3)(c-1) > 3 \iff c \ge 3$, giving $(5,3)$ and $(5,4)$. For $n = 4$, $4(c-1) < 4c$ always and $(4-3)(c-1) > 3 \iff c \ge 5$.
 \end{proof}
 
-The analytic engine for Case~(2) of Lemma~\ref{lem:ver-partition} is the following exact multisection identity.
+Roots-of-unity multisection and root-location properties of Veronese $h$-polynomials have been studied extensively in algebraic combinatorics, notably by Brenti and Welker \cite{BW09} and Jochemko \cite{Joc18}. Our contribution in Case~(2) below is an explicit, uniform phase-aligned evaluation on the standard Veronese multisection formula that forces $h^{\mathrm{Ver}}_{n,c}(-t_*) > 1$ across the entire two-parameter regime $n(c - 1) \ge 4c$.
 
 \begin{lemma}[Veronese multisection identity]
   \label{lem:ver-multisection}
   For all integers $n, c \ge 1$ and every real number $u \in [0, 1]$,
   \begin{equation}
     \label{eq:ver-multisection}
-    h_{n,c}(-u^c) = \frac{(1 + u^c)^n}{c} \sum_{r=0}^{c-1} \frac{1}{\bigl(1 - u e^{i\pi(2r+1)/c}\bigr)^n}.
+    h^{\mathrm{Ver}}_{n,c}(-u^c) = \frac{(1 + u^c)^n}{c} \sum_{r=0}^{c-1} \frac{1}{\bigl(1 - u e^{i\pi(2r+1)/c}\bigr)^n}.
   \end{equation}
 \end{lemma}
 
@@ -270,7 +270,7 @@ The analytic engine for Case~(2) of Lemma~\ref{lem:ver-partition} is the followi
   \]
   For any real $u \in [0, 1)$, expanding $(1 - u \omega_r)^{-n} = \sum_{k=0}^{\infty} \binom{n - 1 + k}{n - 1} \omega_r^k u^k$ (absolutely convergent since $|u \omega_r| = u < 1$) and averaging over $r = 0, \dots, c - 1$ gives
   \[
-    \frac{1}{c}\sum_{r=0}^{c-1} \frac{1}{(1 - u\omega_r)^n} = \sum_{m=0}^{\infty} (-1)^m \binom{n - 1 + mc}{n - 1} u^{mc} = H_{S^{(c)}}(-u^c) = \frac{h_{n,c}(-u^c)}{(1 + u^c)^n}.
+    \frac{1}{c}\sum_{r=0}^{c-1} \frac{1}{(1 - u\omega_r)^n} = \sum_{m=0}^{\infty} (-1)^m \binom{n - 1 + mc}{n - 1} u^{mc} = H_{S^{(c)}}(-u^c) = \frac{h^{\mathrm{Ver}}_{n,c}(-u^c)}{(1 + u^c)^n}.
   \]
   Multiplying both sides by $(1 + u^c)^n$ establishes \eqref{eq:ver-multisection} for $u \in [0, 1)$. Because $\omega_r \neq 1$ for every $0 \le r \le c - 1$, both sides are continuous functions of $u$ on $[0, 1]$, so \eqref{eq:ver-multisection} holds at $u = 1$ as well.
 \end{proof}
@@ -285,13 +285,13 @@ The analytic engine for Case~(2) of Lemma~\ref{lem:ver-partition} is the followi
 \end{proof}
 
 \begin{proof}[Proof of the ``only if'' direction of Theorem~\ref{thm:veronese-main}]
-  Assume $(n - 3)(c - 1) > 3$. Note that $C_{n,c} = \binom{n+c-1}{c} - n \ge \binom{5}{2} - 4 = 6 \ge 1$. By Lemma~\ref{lem:ver-partition}, we consider two cases.
+  Assume $(n - 3)(c - 1) > 3$. Note that $C^{\mathrm{Ver}}_{n,c} = \binom{n+c-1}{c} - n \ge \binom{5}{2} - 4 = 6 \ge 1$. By Lemma~\ref{lem:ver-partition}, we consider two cases.
 
   \medskip
   \noindent\textbf{Case 1: $n(c - 1) < 4c$.}
-  By Lemma~\ref{lem:ver-partition}(1), $(n,c)$ is one of $(7,2)$, $(5,3)$, $(5,4)$, or $(4, c)$ with $c \ge 5$. Direct computation from \eqref{eq:h-ver-def} (matching \cite[Lemma~5.7]{CINR15}) gives $h_{7,2}(-1) = 8 > 0$, $h_{5,3}(-1) = 11 > 0$, $h_{5,4}(-1) = 56 > 0$, and for all $c \ge 1$,
+  By Lemma~\ref{lem:ver-partition}(1), $(n,c)$ is one of $(7,2)$, $(5,3)$, $(5,4)$, or $(4, c)$ with $c \ge 5$. Direct computation from \eqref{eq:h-ver-def} (matching \cite[Lemma~5.7]{CINR15}) gives $h^{\mathrm{Ver}}_{7,2}(-1) = 8 > 0$, $h^{\mathrm{Ver}}_{5,3}(-1) = 11 > 0$, $h^{\mathrm{Ver}}_{5,4}(-1) = 56 > 0$, and for all $c \ge 1$,
   \begin{align*}
-    h_{4,c}(-1) &= 1 - \left(\binom{c+3}{3} - 4\right) + \left(\binom{2c+3}{3} - 4\binom{c+3}{3} + 6\right) \\
+    h^{\mathrm{Ver}}_{4,c}(-1) &= 1 - \left(\binom{c+3}{3} - 4\right) + \left(\binom{2c+3}{3} - 4\binom{c+3}{3} + 6\right) \\
                 &\quad - \left(\binom{3c+3}{3} - 4\binom{2c+3}{3} + 6\binom{c+3}{3} - 4\right)
                  = \frac{1}{3}(c - 4)(c^2 + 4c - 6),
   \end{align*}
@@ -316,9 +316,9 @@ The analytic engine for Case~(2) of Lemma~\ref{lem:ver-partition} is the followi
   Consequently $0 < \sin\beta \le \sin(\alpha + \beta)$, so $u_* \in (0, 1]$ and $t_* = u_*^c \in (0, 1]$. We will prove that
   \begin{equation}
     \label{eq:ver-target}
-    h_{n,c}(-t_*) > 1.
+    h^{\mathrm{Ver}}_{n,c}(-t_*) > 1.
   \end{equation}
-  Once \eqref{eq:ver-target} is established, there are two possibilities for $u_*$: if $u_* = 1$, then $t_* = 1$ and $h_{n,c}(-1) > 1 > 0$, so Proposition~\ref{prop:real-eval}(b) gives a strictly negative coefficient in $F^{\mathrm{Ver}}_{n,c}(z)$; if $u_* < 1$, then $t_* \in (0, 1)$ and $h_{n,c}(-t_*) > 1 > (1 - t_*)^{C_{n,c}}$, so Proposition~\ref{prop:real-eval}(a) gives a strictly negative coefficient in $F^{\mathrm{Ver}}_{n,c}(z)$.
+  Once \eqref{eq:ver-target} is established, there are two possibilities for $u_*$: if $u_* = 1$, then $t_* = 1$ and $h^{\mathrm{Ver}}_{n,c}(-1) > 1 > 0$, so Proposition~\ref{prop:real-eval}(b) gives a strictly negative coefficient in $F^{\mathrm{Ver}}_{n,c}(z)$; if $u_* < 1$, then $t_* \in (0, 1)$ and $h^{\mathrm{Ver}}_{n,c}(-t_*) > 1 > (1 - t_*)^{C^{\mathrm{Ver}}_{n,c}}$, so Proposition~\ref{prop:real-eval}(a) gives a strictly negative coefficient in $F^{\mathrm{Ver}}_{n,c}(z)$.
 
   To prove \eqref{eq:ver-target}, observe first the exact complex identity
   \[
@@ -333,7 +333,7 @@ The analytic engine for Case~(2) of Lemma~\ref{lem:ver-partition} is the followi
   \emph{Subcase 2a: $c = 2$ (hence $n \ge 8$).}
   There are no remaining terms ($r \in \{0, 1\}$ exhausts the sum in \eqref{eq:ver-multisection}). Here $\alpha = \pi/2$, $\sin(\alpha + \beta) = \cos\beta$, $u_* = \tan\beta$, and $d_0 = 1/\cos\beta$, so $1 + u_*^2 = 1/\cos^2\beta$ and
   \[
-    h_{n,2}(-t_*) = \frac{(1 + u_*^2)^n}{2}\cdot 2 d_0^{-n} = \left(\frac{1}{\cos\beta}\right)^n > 1,
+    h^{\mathrm{Ver}}_{n,2}(-t_*) = \frac{(1 + u_*^2)^n}{2}\cdot 2 d_0^{-n} = \left(\frac{1}{\cos\beta}\right)^n > 1,
   \]
   since $0 < \beta \le \pi/4$. This proves \eqref{eq:ver-target} for $c = 2$.
 
@@ -353,29 +353,32 @@ The analytic engine for Case~(2) of Lemma~\ref{lem:ver-partition} is the followi
   \[
     \frac{d_r^2}{d_0^2} = 1 + 4\sin\beta\sin(\alpha + \beta)\frac{\sin((r+1)\alpha)\sin(r\alpha)}{\sin^2\alpha} \ge 1 + \frac{\sin((r+1)\alpha)\sin(r\alpha)}{\sin^2\alpha},
   \]
-  since $4\sin\beta\sin(\alpha + \beta) \ge 1$. Because $d_{c-1-r} = d_r$, we have
+  since $4\sin\beta\sin(\alpha + \beta) \ge 1$. Because $d_{c-1-r} = d_r$, letting $M := \lfloor (c - 1)/2 \rfloor \ge 1$, we have
   \[
-    \sum_{r=1}^{c-2} \left(\frac{d_0}{d_r}\right)^n \le 2 \sum_{r=1}^{\lfloor (c-1)/2 \rfloor} \left(\frac{d_0}{d_r}\right)^n.
+    \sum_{r=1}^{c-2} \left(\frac{d_0}{d_r}\right)^n \le 2 \sum_{r=1}^{M} \left(\frac{d_0}{d_r}\right)^n.
   \]
-  For every $1 \le r \le \lfloor (c - 1)/2 \rfloor$, we have $2r + 1 \le c$, so $0 < r\alpha < (r + 1)\alpha \le \pi - r\alpha$ and $r\alpha \in (0, \pi/2)$. Hence $\sin((r+1)\alpha) \ge \sin(r\alpha)$. By Jordan's inequality on $(0, \pi/2]$, $\sin(r\alpha) \ge \frac{2}{\pi} r\alpha > \frac{2}{\pi} r\sin\alpha$, so
+  For every $1 \le r \le M$, we have $2r + 1 \le c$, so $0 < r\alpha < (r + 1)\alpha \le \pi - r\alpha$ and $r\alpha \in (0, \pi/2)$. Hence $\sin((r+1)\alpha) \ge \sin(r\alpha)$. By Jordan's inequality on $(0, \pi/2]$, $\sin(r\alpha) \ge \frac{2}{\pi} r\alpha > \frac{2}{\pi} r\sin\alpha$, so
   \[
-    \frac{d_r^2}{d_0^2} > 1 + \frac{4}{\pi^2} r^2 \qquad (1 \le r \le \lfloor (c - 1)/2 \rfloor).
+    \frac{d_r^2}{d_0^2} > 1 + \frac{4}{\pi^2} r^2 \qquad (1 \le r \le M).
   \]
-  For $r = 1$, directly $\sin(2\alpha)\sin\alpha / \sin^2\alpha = 2\cos\alpha \ge 2\cos(\pi/3) = 1$, giving $d_1^2/d_0^2 \ge 2$. Since $n \ge 5$ and $\pi < 22/7$ (so $\pi^2 < 10$ and $\pi^5 < 310$), we estimate term-by-term:
+  For $r = 1$, directly $\sin(2\alpha)\sin\alpha / \sin^2\alpha = 2\cos\alpha \ge 2\cos(\pi/3) = 1$, giving $d_1^2/d_0^2 \ge 2$. Since $n \ge 5$ and $\pi < 22/7$ (so $\pi^2 < 10$ and $\pi^5 < 310$), each term that appears in the finite sum $\sum_{r=1}^{M} (d_0/d_r)^n$ satisfies:
   \begin{itemize}[nosep]
     \item $r = 1$: $(d_0/d_1)^n \le 2^{-5/2} < 0.177$ (as $1000^2 < 32 \cdot 177^2$);
-    \item $r = 2$: $(d_0/d_2)^n < (1 + 16/10)^{-5/2} = (13/5)^{-5/2} < 0.092$ (as $1000^2 \cdot 5^5 < 13^5 \cdot 92^2$);
-    \item $r = 3$: $(d_0/d_3)^n < (1 + 36/10)^{-5/2} = (23/5)^{-5/2} < 0.023$ (as $1000^2 \cdot 5^5 < 23^5 \cdot 23^2$);
-    \item $r \ge 4$: $\sum_{r=4}^{\infty} (d_0/d_r)^n < (\pi/2)^5 \sum_{r=4}^{\infty} r^{-5} < (\pi/2)^5 \int_3^{\infty} x^{-5}\,dx = \frac{\pi^5}{32 \cdot 324} < \frac{310}{10368} < 0.030$.
+    \item if $2 \le M$, then $(d_0/d_2)^n < (1 + 16/10)^{-5/2} = (13/5)^{-5/2} < 0.092$ (as $1000^2 \cdot 5^5 < 13^5 \cdot 92^2$);
+    \item if $3 \le M$, then $(d_0/d_3)^n < (1 + 36/10)^{-5/2} = (23/5)^{-5/2} < 0.023$ (as $1000^2 \cdot 5^5 < 23^5 \cdot 23^2$);
+    \item for the finite tail $4 \le r \le M$ (understood as $0$ if $M \le 3$),
+      \[
+        \sum_{r=4}^{M} \left(\frac{d_0}{d_r}\right)^n \le \left(\frac{\pi}{2}\right)^5 \sum_{r=4}^{\infty} r^{-5} < \left(\frac{\pi}{2}\right)^5 \int_3^{\infty} x^{-5}\,dx = \frac{\pi^5}{32 \cdot 324} < \frac{310}{10368} < 0.030.
+      \]
   \end{itemize}
-  Therefore
+  Therefore, for every $c \ge 3$ and $n \ge 5$,
   \[
     \sum_{r=1}^{c-2} \left(\frac{d_0}{d_r}\right)^n < 2(0.177 + 0.092 + 0.023 + 0.030) = 0.644 < 1.
   \]
   Combining this remainder bound with \eqref{eq:ver-multisection} and \eqref{eq:ver-dom} yields
   \begin{equation}
     \label{eq:ver-lb}
-    h_{n,c}(-t_*) \ge \frac{(1 + t_*)^n}{c}\, d_0^{-n} \left(2 - \sum_{r=1}^{c-2} \left(\frac{d_0}{d_r}\right)^n\right) > \frac{(1 + u_*^c)^n}{c\, d_0^n}.
+    h^{\mathrm{Ver}}_{n,c}(-t_*) \ge \frac{(1 + t_*)^n}{c}\, d_0^{-n} \left(2 - \sum_{r=1}^{c-2} \left(\frac{d_0}{d_r}\right)^n\right) > \frac{(1 + u_*^c)^n}{c\, d_0^n}.
   \end{equation}
   It remains to show that $(1 + u_*^c)^n / (c\, d_0^n) > 1$ for all $c \ge 3$ with $n(c - 1) \ge 4c$.
 
@@ -398,7 +401,7 @@ The analytic engine for Case~(2) of Lemma~\ref{lem:ver-partition} is the followi
       \]
       Define $g(x) = (x/8 + 4/5)^5 - x$ for real $x \ge 5$. Then $g(5) = (57/40)^5 - 5 > 0$ and $g'(x) = \frac{5}{8}(x/8 + 4/5)^4 - 1 \ge \frac{5}{8}(57/40)^4 - 1 > 0$ for all $x \ge 5$, so $g(c) > 0$ for every $c \ge 5$. Hence $(1 + u_*^c)^n/(c\, d_0^n) > d_0^{-5}/c > (c/8 + 4/5)^5 / c > 1$.
   \end{itemize}
-  By \eqref{eq:ver-lb}, $h_{n,c}(-t_*) > 1$ in all cases of Subcase~2b, completing the proof of Theorem~\ref{thm:veronese-main}.
+  By \eqref{eq:ver-lb}, $h^{\mathrm{Ver}}_{n,c}(-t_*) > 1$ in all cases of Subcase~2b, completing the proof of Theorem~\ref{thm:veronese-main}.
 \end{proof}
 
 \section{Proof of \texorpdfstring{Theorem~\ref{thm:segre-main}}{Theorem 1.2} (Segre products)}
@@ -418,10 +421,10 @@ The analytic engine for Case~(2) of Lemma~\ref{lem:ver-partition} is the followi
 \begin{proof}[Proof of the ``if'' direction of Theorem~\ref{thm:segre-main}]
   Assume $1 \le m \le n$ and $(m - 2)(n - 3) \le 2$. By Lemma~\ref{lem:seg-hyperbola} and \eqref{eq:h-seg-def}:
   \begin{itemize}[nosep]
-    \item $m = 1, n \ge 1$: $C^{\mathrm{Seg}}_{1,n} = 0$ and $h_{1,n}(z) = 1$, covered by Lemma~\ref{lem:pos-identities}(a).
-    \item $m = 2, n \ge 2$: $C^{\mathrm{Seg}}_{2,n} = n - 1 \ge 1$ and $h_{2,n}(z) = 1 + (n-1)z$, covered by Lemma~\ref{lem:pos-identities}(b).
-    \item $(m, n) \in \{(3,3), (3,4), (3,5)\}$: $C^{\mathrm{Seg}}_{3,n} = 2(n-1)$ and $h_{3,n}(z) = 1 + 2(n-1)z + \binom{n-1}{2}z^2$, giving $(C, h_2, D) = (4, 1, 2)$, $(6, 3, 2)$, and $(8, 6, 1)$, all covered by Lemma~\ref{lem:pos-identities}(c).
-    \item $(m, n) = (4, 4)$: $C^{\mathrm{Seg}}_{4,4} = 9$ and $h_{4,4}(z) = 1 + 9z + 9z^2 + z^3$, covered by Lemma~\ref{lem:pos-identities}(d).
+    \item $m = 1, n \ge 1$: $C^{\mathrm{Seg}}_{1,n} = 0$ and $h^{\mathrm{Seg}}_{1,n}(z) = 1$, covered by Lemma~\ref{lem:pos-identities}(a).
+    \item $m = 2, n \ge 2$: $C^{\mathrm{Seg}}_{2,n} = n - 1 \ge 1$ and $h^{\mathrm{Seg}}_{2,n}(z) = 1 + (n-1)z$, covered by Lemma~\ref{lem:pos-identities}(b).
+    \item $(m, n) \in \{(3,3), (3,4), (3,5)\}$: $C^{\mathrm{Seg}}_{3,n} = 2(n-1)$ and $h^{\mathrm{Seg}}_{3,n}(z) = 1 + 2(n-1)z + \binom{n-1}{2}z^2$, giving $(C, h_2, D) = (4, 1, 2)$, $(6, 3, 2)$, and $(8, 6, 1)$, all covered by Lemma~\ref{lem:pos-identities}(c).
+    \item $(m, n) = (4, 4)$: $C^{\mathrm{Seg}}_{4,4} = 9$ and $h^{\mathrm{Seg}}_{4,4}(z) = 1 + 9z + 9z^2 + z^3$, covered by Lemma~\ref{lem:pos-identities}(d).
   \end{itemize}
   Thus $b_N \ge 0$ for all $N \ge 0$ whenever $(m - 2)(n - 3) \le 2$.
 \end{proof}
@@ -431,10 +434,10 @@ The analytic engine for Case~(2) of Lemma~\ref{lem:ver-partition} is the followi
 For $4 \le m \le n$ with $(m, n) \neq (4, 4)$, let $a = m - 1 \ge 3$, $b = n - 1 \ge a$, and $C = C^{\mathrm{Seg}}_{m,n} = ab \ge 12$. Setting $x = 1/a \in (0, 1/3]$, $w = 1/b \in (0, 1/3]$, and $t_* = 10/C \in (0, 5/6]$, we rewrite \eqref{eq:h-seg-def} at $z = -t_*$ as
 \begin{equation}
   \label{eq:seg-alt}
-  h_{m,n}(-t_*) = \sum_{j=0}^{a} (-1)^j T_j, \qquad
+  h^{\mathrm{Seg}}_{m,n}(-t_*) = \sum_{j=0}^{a} (-1)^j T_j, \qquad
   T_j := \frac{10^j}{(j!)^2} \prod_{r=0}^{j-1} (1 - rx)(1 - rw).
 \end{equation}
-Notice that as $a, b \to \infty$, $h_{m,n}(-10/C) \to \sum_{j=0}^{\infty} (-1)^j 10^j/(j!)^2 = J_0(2\sqrt{10}) \approx 0.22884 > 0$. Remarkably, a purely rational degree-$7$ truncation suffices uniformly for \emph{all} $a, b \ge 3$ with $(a, b) \neq (3, 3)$, with zero transcendental analysis.
+Notice that as both $a, b \to \infty$, dominated convergence (with summable majorant $10^j/(j!)^2$) gives $h^{\mathrm{Seg}}_{m,n}(-10/C) \to \sum_{j=0}^{\infty} (-1)^j 10^j/(j!)^2 = J_0(2\sqrt{10}) \approx 0.22884 > 0$. Remarkably, a purely rational degree-$7$ truncation suffices uniformly for \emph{all} $a, b \ge 3$ with $(a, b) \neq (3, 3)$, with zero transcendental analysis.
 
 \begin{lemma}[Bernoulli upper bound]
   \label{lem:seg-bernoulli}
@@ -475,53 +478,53 @@ Notice that as $a, b \to \infty$, $h_{m,n}(-10/C) \to \sum_{j=0}^{\infty} (-1)^j
   \noindent\textbf{Case 1: $m = 3$ and $n \ge 6$.}
   Here $C^{\mathrm{Seg}}_{3,n} = 2(n - 1) \ge 10 \ge 1$ and
   \[
-    h_{3,n}(-1) = 1 - 2(n - 1) + \binom{n - 1}{2} = \frac{n^2 - 7n + 8}{2} = \frac{(n - 6)(n - 1) + 2}{2} \ge 1 > 0.
+    h^{\mathrm{Seg}}_{3,n}(-1) = 1 - 2(n - 1) + \binom{n - 1}{2} = \frac{n^2 - 7n + 8}{2} = \frac{(n - 6)(n - 1) + 2}{2} \ge 1 > 0.
   \]
   By Proposition~\ref{prop:real-eval}(b), $F^{\mathrm{Seg}}_{3,n}(z)$ has a strictly negative coefficient.
 
   \medskip
   \noindent\textbf{Case 2: $4 \le m \le n$ and $(m, n) \neq (4, 4)$.}
-  Set $a = m - 1 \ge 3$, $b = n - 1 \ge a$, $C = ab \ge 12$, $x = 1/a \in (0, 1/3]$, $w = 1/b \in (0, 1/3]$, and $t_* = 10/C \in (0, 5/6] \subset (0, 1)$. Extend $T_j$ in \eqref{eq:seg-alt} to all $j \ge 0$ by the same product formula: note that $T_j = 0$ for all $j > a$ because the factor $(1 - ax) = 0$ appears whenever $j \ge a + 1$. Thus $h_{m,n}(-t_*) = \sum_{j=0}^{\max(a, 7)} (-1)^j T_j$.
+  Set $a = m - 1 \ge 3$, $b = n - 1 \ge a$, $C = ab \ge 12$, $x = 1/a \in (0, 1/3]$, $w = 1/b \in (0, 1/3]$, and $t_* = 10/C \in (0, 5/6] \subset (0, 1)$. Extend $T_j$ in \eqref{eq:seg-alt} to all $j \ge 0$ by the same product formula: note that $T_j = 0$ for all $j > a$ because the factor $(1 - ax) = 0$ appears whenever $j \ge a + 1$. Thus $h^{\mathrm{Seg}}_{m,n}(-t_*) = \sum_{j=0}^{\max(a, 7)} (-1)^j T_j$.
 
   For every $j \ge 0$, we have $T_j \ge 0$ (since $0 \le rx < 1$ and $0 \le rw < 1$ for $0 \le r < a \le b$, and $T_j = 0$ for $j > a$). Moreover, for every $j \ge 3$,
   \[
     T_{j+1} = T_j \cdot \frac{10}{(j + 1)^2} (1 - jx)(1 - jw) \le \frac{10}{16} T_j \le T_j
   \]
-  (when $j < a$, $0 < (1 - jx)(1 - jw) \le 1$; when $j \ge a$, $T_{j+1} = 0 \le T_j$). Hence $(T_j)_{j \ge 8}$ is non-increasing and non-negative. Grouping the tail past $j = 7$ into non-negative pairs $(T_8 - T_9) + (T_{10} - T_{11}) + \dots$ (plus a final non-negative even term if $\max(a, 7)$ is even; formally Lemma~\texttt{altSum\_ge\_odd\_trunc}) yields
+  (when $j < a$, $0 < (1 - jx)(1 - jw) \le 1$; when $j \ge a$, $T_{j+1} = 0 \le T_j$). Hence $(T_j)_{j \ge 8}$ is non-increasing and non-negative. Grouping the tail past $j = 7$ into non-negative pairs $(T_8 - T_9) + (T_{10} - T_{11}) + \dots$ (plus a final non-negative even term if $\max(a, 7)$ is even; the integer-valued analogue is formalized as \texttt{altSum\_ge\_odd\_trunc}) yields
   \[
-    h_{m,n}(-t_*) = \sum_{j=0}^{\max(a, 7)} (-1)^j T_j \ge \sum_{j=0}^{7} (-1)^j T_j = S_7(x, w).
+    h^{\mathrm{Seg}}_{m,n}(-t_*) = \sum_{j=0}^{\max(a, 7)} (-1)^j T_j \ge \sum_{j=0}^{7} (-1)^j T_j = S_7(x, w).
   \]
-  (In particular, for $a \in \{3, 4, 5, 6, 7\}$, equality $h_{m,n}(-t_*) = S_7(x, w)$ holds identically.) Applying Lemma~\ref{lem:seg-bernstein} and Lemma~\ref{lem:seg-bernoulli}, we obtain
+  (In particular, for $a \in \{3, 4, 5, 6, 7\}$, equality $h^{\mathrm{Seg}}_{m,n}(-t_*) = S_7(x, w)$ holds identically.) Applying Lemma~\ref{lem:seg-bernstein} and Lemma~\ref{lem:seg-bernoulli}, we obtain
   \[
-    h_{m,n}(-t_*) \ge S_7(x, w) \ge \frac{461}{2646} > \frac{1}{11} > \left(1 - \frac{10}{C}\right)^C = (1 - t_*)^{C^{\mathrm{Seg}}_{m,n}},
+    h^{\mathrm{Seg}}_{m,n}(-t_*) \ge S_7(x, w) \ge \frac{461}{2646} > \frac{1}{11} > \left(1 - \frac{10}{C}\right)^C = (1 - t_*)^{C^{\mathrm{Seg}}_{m,n}},
   \]
   since $461 \cdot 11 = 5071 > 2646$. By Proposition~\ref{prop:real-eval}(a), $F^{\mathrm{Seg}}_{m,n}(z)$ has a strictly negative coefficient.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:br-classification}]
-  For every field $k$, both $S^{(c)}$ ($n, c \ge 1$) and $S_{m,n}$ ($1 \le m \le n$) are standard graded Koszul algebras \cite{BF85}. By \cite[Proposition~3.12]{CINR15} (Proposition~3.11 in \texttt{arXiv:1411.7938v1}), if such an algebra has the Backelin-Roos property, then $F_R(z)$ has all non-negative coefficients. Part~(a) therefore follows immediately from Theorems~\ref{thm:veronese-main} and~\ref{thm:segre-main}. Combining Part~(a) with \cite[Corollary~5.4 and Proposition~5.9]{CINR15} (noting that $c = 1$, $n = 1$, and $m = 1$ are polynomial rings and hence trivially Backelin-Roos over any field) yields Part~(b). Combining Part~(a) at $c = 2$ with \cite[Corollary~5.6]{CINR15} yields Part~(c).
+  For every field $k$, both $S^{(c)}$ ($n, c \ge 1$) and $S_{m,n}$ ($1 \le m \le n$) are standard graded Koszul algebras \cite{BF85}. By \cite[Proposition~3.12]{CINR15}, if such an algebra has the Backelin-Roos property, then $F_R(z)$ has all non-negative coefficients. Part~(a) therefore follows immediately from Theorems~\ref{thm:veronese-main} and~\ref{thm:segre-main}. Combining Part~(a) with \cite[Corollary~5.4 and Proposition~5.9]{CINR15} (noting that $c = 1$, $n = 1$, and $m = 1$ are polynomial rings and hence trivially Backelin-Roos over any field) yields Part~(b). Combining Part~(a) at $c = 2$ with \cite[Corollary~5.6]{CINR15} yields Part~(c).
 \end{proof}
 
 \section{Numerical diagnostics, figures, and verification architecture}
 \label{sec:verification}
 
-Figures~\ref{fig:veronese} and~\ref{fig:segre} illustrate the sharp hyperbola boundaries $(n-3)(c-1) = 3$ and $(m-2)(n-3) = 2$, the exact first negative coefficient indices $N_0 = \min\{N \ge 1 : b_N < 0\}$, the interior sign oscillation of $h_{6,7}(-t)$, and the uniform Bernstein separation $461/2646 > 1/11$ across all obstructed Segre pairs with $4 \le m \le n$.
+Figures~\ref{fig:veronese} and~\ref{fig:segre} illustrate the sharp hyperbola boundaries $(n-3)(c-1) = 3$ and $(m-2)(n-3) = 2$, the exact first negative coefficient indices $N_0 = \min\{N \ge 1 : b_N < 0\}$, the interior sign oscillation of $h^{\mathrm{Ver}}_{6,7}(-t)$, and the uniform Bernstein separation $461/2646 > 1/11$ across all obstructed Segre pairs with $4 \le m \le n$.
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{../figures/fig1_veronese_phase.pdf}
-  \caption{(a) Complete phase diagram of Veronese subrings $k[x_1,\dots,x_n]^{(c)}$ for $1 \le n, c \le 10$, showing the exact hyperbola $(n-3)(c-1) = 3$ and the exact first negative index $N_0$ of $F^{\mathrm{Ver}}_{n,c}(z)$ in every obstructed cell. (b) High-precision plot of $h_{6,7}(-t)$ on $[0, 1]$ ($C_{6,7} = 786$): although $h_{6,7}(-1) = -521 < 0$, the phase-aligned point $t_* = u_*^7 \approx 0.3726$ exhibits $h_{6,7}(-t_*) \approx 281.7 > 1$, explaining the negative coefficient $b_{121} \approx -1.5994 \times 10^{152}$ noted in \cite[Remark~5.8]{CINR15}.}
+  \caption{(a) Complete phase diagram of Veronese subrings $k[x_1,\dots,x_n]^{(c)}$ for $1 \le n, c \le 10$, showing the exact hyperbola $(n-3)(c-1) = 3$ and the exact first negative index $N_0$ of $F^{\mathrm{Ver}}_{n,c}(z)$ in every obstructed cell. (b) High-precision plot of $h^{\mathrm{Ver}}_{6,7}(-t)$ on $[0, 1]$ ($C^{\mathrm{Ver}}_{6,7} = 786$): although $h^{\mathrm{Ver}}_{6,7}(-1) = -521 < 0$, the shaded region shows where $h^{\mathrm{Ver}}_{6,7}(-t) > (1-t)^{786}$, and the phase-aligned witness $t_* = u_*^7 \approx 0.3726$ yields $h^{\mathrm{Ver}}_{6,7}(-t_*) \approx 281.7 > 1$, guaranteeing the existence of a negative coefficient (whose exact first index $N_0 = 121$ with $b_{121} \approx -1.5994 \times 10^{152}$ is computed directly from \eqref{eq:F-series} and matches \cite[Remark~5.8]{CINR15}).}
   \label{fig:veronese}
 \end{figure}
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{../figures/fig2_segre_phase.pdf}
-  \caption{(a) Complete phase diagram of Segre products $S_{m,n}$ for $1 \le m \le n \le 10$, showing the exact hyperbola $(m-2)(n-3) = 2$ and the exact first negative index $N_0$ of $F^{\mathrm{Seg}}_{m,n}(z)$ in every obstructed cell. (b) Exact evaluation of $h_{m,n}(-10/C)$ along horizontal slices $m = 4, 5, 6$ and the diagonal $m = n$, converging monotonically from above toward $J_0(2\sqrt{10}) \approx 0.22884$ and staying uniformly above the certified Bernstein lower bound $461/2646 \approx 0.17423 > 1/11 \approx 0.09091 > (1 - 10/C)^C$.}
+  \caption{(a) Complete phase diagram of Segre products $S_{m,n}$ for $1 \le m \le n \le 10$, showing the exact hyperbola $(m-2)(n-3) = 2$ and the exact first negative index $N_0$ of $F^{\mathrm{Seg}}_{m,n}(z)$ in every obstructed cell. (b) Exact evaluation of $h^{\mathrm{Seg}}_{m,n}(-10/C)$ along horizontal slices $m = 4, 5, 6$ and the diagonal $m = n$. For fixed $m = a + 1$, $h^{\mathrm{Seg}}_{m,n}(-10/C)$ approaches the Laguerre limit $\sum_{j=0}^{a} (-1)^j \binom{a}{j}(10/a)^j / j!$ as $n \to \infty$ ($121/81 \approx 1.4938$ for $m=4$, $123/128 \approx 0.9609$ for $m=5$, and $11/15 \approx 0.7333$ for $m=6$), whereas along the diagonal $m = n \to \infty$ it converges to $J_0(2\sqrt{10}) \approx 0.22884$; all evaluations remain uniformly above the certified Bernstein lower bound $461/2646 \approx 0.17423 > 1/11 \approx 0.09091 > (1 - 10/C)^C$.}
   \label{fig:segre}
 \end{figure}
 
-Table~\ref{tab:invariants} collects exact codimensions, endpoint values $h_R(-1)$, classification statuses, and first negative indices $N_0$ across representative boundary and sign-oscillating pairs for both families, all independently computed in exact integer arithmetic by \texttt{verify/verify\_zero\_float.py}. Note in particular the sign-oscillating pairs $(6,6)$, $(6,7)$, $(7,4)$, $(8,3)$, $(10,2)$ (Veronese) and $(4,10)$, $(5,8)$, $(6,6)$, $(7,7)$, $(8,8)$ (Segre), where $h_R(-1) \le 0$ so the endpoint criterion \cite[Corollary~3.13]{CINR15} is blind, yet our interior real-evaluation criterion immediately produces a strict violation.
+Table~\ref{tab:invariants} collects exact codimensions, endpoint values $h_R(-1)$, classification statuses, and first negative indices $N_0$ across representative boundary and sign-oscillating pairs for both families, all computed in exact integer arithmetic by \texttt{verify/verify\_zero\_float.py}. Note the distinction between the elementary test $h_R(-1) > 0$ and the full residual criterion $g(-1) < 0$ of \cite[Corollary~3.13]{CINR15} (where $h_R(z) = (1+z)^s g(z)$ with $g(-1) \neq 0$): for cases with $h_R(-1) = 0$ (such as $(6,6)$ and $(10,2)$ Veronese or $(6,6)$ and $(8,8)$ Segre), the residual polynomial $g(-1)$ can still be inspected, whereas for cases with $h_R(-1) < 0$ (such as $(6,7)$, $(7,4)$, $(8,3)$ Veronese and $(4,10)$, $(5,8)$, $(6,7)$, $(7,7)$ Segre), one has $s = 0$ and $g(-1) = h_R(-1) < 0$, so even the full residual \cite[Corollary~3.13]{CINR15} is blind while our interior real-evaluation criterion immediately produces a strict violation.
 
 \begin{table}[t]
   \centering
@@ -532,7 +535,7 @@ Table~\ref{tab:invariants} collects exact codimensions, endpoint values $h_R(-1)
   \begin{tabular}{@{}lcrrrl|lcrrrl@{}}
     \toprule
     \multicolumn{6}{c|}{\textbf{Veronese $S^{(c)} = k[x_1,\dots,x_n]^{(c)}$}} & \multicolumn{6}{c}{\textbf{Segre $S_{m,n}$ ($m \le n$)}} \\
-    $(n,c)$ & $(n-3)(c-1)$ & $C_{n,c}$ & $h_{n,c}(-1)$ & $N_0$ & Status & $(m,n)$ & $(m-2)(n-3)$ & $C^{\mathrm{Seg}}_{m,n}$ & $h_{m,n}(-1)$ & $N_0$ & Status \\
+    $(n,c)$ & $(n-3)(c-1)$ & $C^{\mathrm{Ver}}_{n,c}$ & $h^{\mathrm{Ver}}_{n,c}(-1)$ & $N_0$ & Status & $(m,n)$ & $(m-2)(n-3)$ & $C^{\mathrm{Seg}}_{m,n}$ & $h^{\mathrm{Seg}}_{m,n}(-1)$ & $N_0$ & Status \\
     \midrule
     $(4,2)$ & $1$ & $6$ & $-4$ & none & Positive & $(2,5)$ & $0$ & $4$ & $-3$ & none & Positive \\
     $(4,3)$ & $2$ & $16$ & $-5$ & none & Positive & $(3,3)$ & $0$ & $4$ & $-2$ & none & Positive \\
@@ -555,32 +558,32 @@ Table~\ref{tab:invariants} collects exact codimensions, endpoint values $h_R(-1)
   \end{tabular}
 \end{table}
 
-Table~\ref{tab:verification} documents the exact scope and boundaries of our four independent verification layers. We emphasize what is and is not mechanized in Lean~4.36.0: the pure-\texttt{Init} development in \texttt{lean/\allowbreak BackelinRoos.lean} uses standard axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$ (zero \texttt{Classical.choice}, zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}) and formally proves all 19 algebraic, combinatorial, and universally quantified Bernstein, Bernoulli, and Leibniz theorems. These include the complete all-$(m,n)$ Segre Bernstein certificate (\texttt{segre\_S7\_cleared\_\allowbreak lower\_bound}), the universal Bernoulli bound (\texttt{segre\_bernoulli\_\allowbreak bound}), the universal Veronese integer lemma (\texttt{veronese\_k\_\allowbreak lower\_bound}), all positive-side numerator identities, and all rational core bounds of Section~\ref{sec:veronese}. The real-analytic steps of Section~\ref{sec:veronese} (specifically the complex multisection identity of Lemma~\ref{lem:ver-multisection}, trigonometric identities, and Jordan's inequality) are proved analytically in Section~\ref{sec:veronese} and independently checked to 50 decimal digits across 299 Veronese pairs in \texttt{verify/\allowbreak hp\_check.py}.
+Table~\ref{tab:verification} documents the exact scope and boundaries of our four verification artifacts (noting that \texttt{tests/test\_all.py} imports \texttt{verify/verify\_zero\_float.py} and \texttt{verify/check\_tex\_parity.py} consumes the generated JSON manifests). We emphasize precisely what is and is not mechanized in Lean~4.36.0: the pure-\texttt{Init} development in \texttt{lean/\allowbreak BackelinRoos.lean} uses standard axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$ (zero \texttt{Classical.choice}, zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}) and formally proves 19 theorems: 18 universally quantified algebraic, combinatorial, and Bernstein/Bernoulli/Leibniz results (including the denominator-cleared Segre Bernstein certificate \texttt{segre\_S7\_cleared\_\allowbreak lower\_bound} for all $a, b \ge 3$, the universal Bernoulli bound \texttt{segre\_bernoulli\_\allowbreak bound} for all $C \ge 12$, the universal Veronese integer lemma \texttt{veronese\_k\_\allowbreak lower\_bound} for all $c \ge 3$ with $n(c-1) \ge 4c$, the positive-side numerator identities, positivity of the factored $(4, c \ge 5)$ and $(3, n \ge 6)$ expressions, and the integer alternating-tail lemma \texttt{altSum\_ge\_odd\_trunc}), plus 1 closed rational-inequality bundle (\texttt{veronese\_rational\_core\_bounds}). The general Hilbert-series derivations \eqref{eq:h-ver-def} and~\eqref{eq:h-seg-def}, Proposition~\ref{prop:real-eval}, the specialization of \texttt{altSum\_ge\_odd\_trunc} to the rational sequence $T_j$, and the real-analytic steps of Section~\ref{sec:veronese} (complex multisection, trigonometric identities, and Jordan's inequality) are proved mathematically in Sections~\ref{sec:criterion} through~\ref{sec:segre}; selected numerical consequences and identities are checked at 50-digit working precision in \texttt{verify/\allowbreak hp\_check.py}.
 
 \begin{table}[t]
   \centering
   \footnotesize
   \setlength{\tabcolsep}{4pt}
-  \caption{Verification coverage matrix across all four independent layers in the companion MIT repository.}
+  \caption{Verification coverage matrix across all four artifacts in the companion MIT repository.}
   \label{tab:verification}
   \begin{tabular}{@{} >{\raggedright\arraybackslash}p{4.5cm} >{\raggedright\arraybackslash}p{5.6cm} >{\raggedright\arraybackslash}p{5.6cm} @{}}
     \toprule
-    \textbf{Layer / Artifact} & \textbf{Exact Scope Verified} & \textbf{Method and Audit Guarantees} \\
+    \textbf{Artifact} & \textbf{Exact Scope Verified} & \textbf{Method and Audit Guarantees} \\
     \midrule
     \texttt{verify/verify\_zero\_float.py} &
-    Exact bidegree-$(6,6)$ Bernstein expansion of $S_7(u/3,v/3)$ (all 49 coefficients $\ge 461/2646$); exact positive-side identities ($N \le 50$); all rational core inequalities of Section~\ref{sec:veronese}; exact integer first negative indices $N_0$ on 58 obstructed Veronese pairs ($4 \le n \le 10, 2 \le c \le 10$) and 48 obstructed Segre pairs ($3 \le m \le 10, m \le n \le 12$). &
+    Exact bidegree-$(6,6)$ Bernstein expansion of $S_7(u/3,v/3)$ (all 49 coefficients $\ge 461/2646$); positive-side closed forms on selected ranges ($C \le 12$, $c \le 10$, $N \le 50$); rational core inequalities of Section~\ref{sec:veronese}; exact integer first negative indices $N_0$ on 58 obstructed Veronese pairs ($4 \le n \le 10, 2 \le c \le 10$) and 48 obstructed Segre pairs ($3 \le m \le 10, m \le n \le 12$). &
     Pure \texttt{int} / \texttt{fractions.Fraction}; strict AST self-audit \texttt{(0, 0, 0)} (zero float literals, zero float calls, zero float-module imports); writes \texttt{verify/manifest.json}. \\
     \addlinespace
     \texttt{verify/hp\_check.py} &
-    Multisection identity \eqref{eq:ver-multisection} (max rel.\ err.\ $< 10^{-48}$ across 299 Veronese pairs in $[5,20]\times[2,20]$ with $n(c-1) \ge 4c$); remainder bound ($< 0.6354 < 1$, observed max ratio $< 0.0096$); $h_{n,c}(-t_*) \ge 3.8819 > 1$; Segre $h_{m,n}(-10/C) > 461/2646 > 1/11 > (1-10/C)^C$ on 377 pairs in $[4,30]^2 \setminus \{(4,4)\}$. &
-    50-digit \texttt{mpmath} (\texttt{mp.dps = 50}); independent direct polynomial vs.\ multisection cross-check; outputs \texttt{verify/hp\_summary.json}. \\
+    Multisection identity \eqref{eq:ver-multisection} (max rel.\ err.\ $< 10^{-48}$ across 299 Veronese pairs in $[5,20]\times[2,20]$ with $n(c-1) \ge 4c$); numerical remainder bound ($< 0.6354 < 1$, observed max ratio $< 0.0096$); $h^{\mathrm{Ver}}_{n,c}(-t_*) \ge 3.8819 > 1$; Segre $h^{\mathrm{Seg}}_{m,n}(-10/C) > 461/2646 > 1/11 > (1-10/C)^C$ on the 377 ordered pairs $4 \le m \le n \le 30$ excluding $(4,4)$. &
+    50-digit working precision \texttt{mpmath} (\texttt{mp.dps = 50}); checks numerical consequences and direct polynomial vs.\ multisection agreement; outputs \texttt{verify/hp\_summary.json}. \\
     \addlinespace
     \texttt{tests/test\_all.py} &
-    9 automated tests including hyperbola boundary sharpness, sign-oscillating $h(-1) \le 0$ cases, manifest/HP consistency, and 3 adversarial negative controls ($y$-perturbation, broken Gorenstein symmetry, $c=2$ edge case). &
+    9 automated tests (importing \texttt{verify\_zero\_float}) covering hyperbola boundary sharpness, sign-oscillating $h(-1) \le 0$ cases, manifest/HP consistency, and 3 adversarial negative controls ($y$-perturbation, broken Gorenstein symmetry, $c=2$ edge case). &
     \texttt{pytest -v -W error}; all 9 tests pass in $< 0.1$ s with warnings treated as errors. \\
     \addlinespace
     \texttt{lean/BackelinRoos.lean} &
-    19 universally quantified theorems: hyperbola equivalences, regime partition, $12\lfloor n(c-1)/(4c)\rfloor \ge n$, closed-form $(4, c \ge 5)$ and $(3, n \ge 6)$ bounds, positive-side degree-$1$/$2$/cubic numerators, universal Bernoulli $11(C-10)^C < C^C$, Leibniz alternating-tail lemma, exact bidegree-$(6,6)$ Bernstein polynomial equality and universal lower bound $S_7(1/a,1/b) \ge 461/2646$ for all $a, b \ge 3$, and rational core bounds. &
+    19 theorems: hyperbola equivalences, regime partition, $12\lfloor n(c-1)/(4c)\rfloor \ge n$ ($c \ge 3, n(c-1) \ge 4c$), factored $(4, c \ge 5)$ and $(3, n \ge 6)$ bounds, positive-side degree-$1$/$2$/cubic numerators, universal Bernoulli $11(C-10)^C < C^C$, integer Leibniz alternating-tail lemma, exact bidegree-$(6,6)$ cleared Bernstein identity and lower bound for all $a, b \ge 3$, and closed rational core bounds. &
     Lean 4.36.0 pure-\texttt{Init} (\texttt{-DwarningAsError=true}), zero \texttt{sorry}, \texttt{admit}, or \texttt{native\_decide}; all 19 axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$ (3 zero-axiom, 16 $\{\texttt{propext}, \texttt{Quot.sound}\}$, 0 \texttt{Classical.choice}); \texttt{leanchecker {-}{-}fresh} exit code $0$. \\
     \bottomrule
   \end{tabular}
@@ -589,7 +592,7 @@ Table~\ref{tab:verification} documents the exact scope and boundaries of our fou
 \section{Conclusion}
 \label{sec:conclusion}
 
-We have completely settled the Conca-Iyengar-Nguyen-R\"omer (2015) conjecture on the Backelin-Roos property of Veronese subrings and two-factor Segre products, together with the stronger Hilbert-series obstruction conjecture of \cite[Remark~5.8]{CINR15}. For all integers $n, c \ge 1$ and $1 \le m \le n$, the formal power series $1 - h_R(-z)/(1-z)^{\codim R}$ has all non-negative coefficients if and only if $(n - 3)(c - 1) \le 3$ in the Veronese case and $(m - 2)(n - 3) \le 2$ in the Segre case. Consequently, over every field of arbitrary characteristic, no Veronese subring outside $(n-3)(c-1) \le 3$ and no Segre product outside $(m-2)(n-3) \le 2$ has the Backelin-Roos property; over algebraically closed fields of characteristic zero (and over arbitrary fields for $c = 2$), these inequalities characterize the Backelin-Roos property completely.
+We have completely settled the Conca-Iyengar-Nguyen-R\"omer (2015) completeness conjecture on the Backelin-Roos property of Veronese subrings, the Hilbert-series obstruction observation of \cite[Remark~5.8]{CINR15}, and the corresponding classification for two-factor Segre products. For all integers $n, c \ge 1$ and $1 \le m \le n$, the formal power series $1 - h_R(-z)/(1-z)^{\codim R}$ has all non-negative coefficients if and only if $(n - 3)(c - 1) \le 3$ in the Veronese case and $(m - 2)(n - 3) \le 2$ in the Segre case. Consequently, over every field of arbitrary characteristic, no Veronese subring outside $(n-3)(c-1) \le 3$ and no Segre product outside $(m-2)(n-3) \le 2$ has the Backelin-Roos property; over algebraically closed fields of characteristic zero (and over arbitrary fields for $c = 2$), these inequalities characterize the Backelin-Roos property completely. We note explicitly that the Hilbert-series obstruction of \cite[Proposition~3.12]{CINR15} targets the Backelin-Roos property rather than absolute Koszulness in general, so the question of Nguyen \cite{Ngu18} whether $k[x_1,\dots,x_n]^{(c)}$ is absolutely Koszul for $n \ge 4, c \ge 6$ remains distinct from the Backelin-Roos classification established here.
 
 \appendix
 
@@ -625,14 +628,16 @@ with common denominator $D = 14999390784 = 2^6 \cdot 3^{14} \cdot 7^2$ and minim
   \end{tabular}
 \end{table}
 
-\subsection{Step-by-step reproduction commands}
+\subsection{Environment and step-by-step reproduction commands}
 
-The public MIT companion repository is hosted at
+The public MIT companion repository is hosted on branch \texttt{main} (with CI workflow \texttt{.github/\allowbreak workflows/\allowbreak verify.yml}) at
 \begin{center}
   \url{https://github.com/lluiseriksson/veronese-segre-backelin-roos}
 \end{center}
-and contains all verification scripts, Lean~4.36.0 sources, figure generators, and LF-normalized \texttt{SHA256SUMS}. From the repository root, all four verification layers, the LaTeX parity audit, and the checksum check reproduce via:
+and contains all verification scripts, Lean~4.36.0 sources, figure generators, and LF-normalized \texttt{SHA256SUMS}. Reference CI environment: Ubuntu 24.04, Python 3.12 (tested with \texttt{mpmath} 1.4.1 and \texttt{pytest} 9.2.0; \texttt{matplotlib} is needed only to regenerate figures via \texttt{scripts/make\_figures.py}), and Lean 4.36.0 installed via \texttt{elan} from \texttt{lean/lean-toolchain} (\texttt{leanprover/lean4:v4.36.0}). From the repository root, all verification steps and checksum checks reproduce via:
 \begin{verbatim}
+pip install mpmath pytest
+elan toolchain install "$(cat lean/lean-toolchain)"
 python3 verify/verify_zero_float.py
 python3 verify/hp_check.py
 PYTHONPATH=. pytest -v -W error tests/test_all.py
@@ -661,6 +666,11 @@ Lecture Notes in Math. \textbf{1183}, Springer, Berlin (1986), 101-119.
 \emph{Betti numbers of Segre-Veronese singularities},
 Rev. Roumaine Math. Pures Appl. \textbf{26} (1981), 549-565.
 
+\bibitem{BW09}
+F.~Brenti and V.~Welker,
+\emph{The Veronese construction for formal power series and graded algebras},
+Adv. in Appl. Math. \textbf{42} (2009), 545-556; preprint \texttt{arXiv:0712.2645}.
+
 \bibitem{CINR15}
 A.~Conca, S.~B.~Iyengar, H.~D.~Nguyen, and T.~R\"omer,
 \emph{Absolutely Koszul algebras and the Backelin-Roos property},
@@ -671,11 +681,15 @@ J.~Herzog and S.~B.~Iyengar,
 \emph{Koszul modules},
 J. Pure Appl. Algebra \textbf{201} (2005), 154-188.
 
+\bibitem{Joc18}
+K.~Jochemko,
+\emph{On the real-rootedness of the Veronese construction for rational formal power series},
+Int. Math. Res. Not. IMRN \textbf{2018} (2018), no. 15, 4780-4798; preprint \texttt{arXiv:1602.09139}.
+
 \bibitem{Ngu18}
 H.~D.~Nguyen,
 \emph{The absolutely Koszul property of Veronese subrings and Segre products},
-J. Pure Appl. Algebra \textbf{222} (2018), 2157-2173
-(preprint: \texttt{arXiv:1704.01654v4}).
+J. Pure Appl. Algebra \textbf{222} (2018), 2342-2358; preprint \texttt{arXiv:1704.01654v4}.
 
 \bibitem{Roos05}
 J.-E.~Roos,
