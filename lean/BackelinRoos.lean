@@ -4,7 +4,7 @@
     Backelin-Roos Property of Veronese Subrings and Segre Products.
 
   Author: Lluis Eriksson
-  Dependencies: Init only (zero Mathlib, zero sorry, zero native_decide,
+  Dependencies: Init only (zero Mathlib, complete kernel-checked proofs,
   zero Classical.choice — all axioms strictly subset of {propext, Quot.sound}).
 -/
 
