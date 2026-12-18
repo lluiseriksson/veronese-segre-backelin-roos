@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+lean/*.olean
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/pdflatex.log

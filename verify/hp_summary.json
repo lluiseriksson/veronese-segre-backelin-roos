@@ -1,0 +1,19 @@
+{
+  "dps": 50,
+  "veronese_checked": 299,
+  "max_multisection_rel_err": "9.4864958e-49",
+  "max_remainder_ratio": "0.009539524127",
+  "min_veronese_h_val": "3.88192876740031",
+  "min_veronese_h_pair": [
+    15,
+    2
+  ],
+  "analytic_rem_bound_2sum": "0.635341626145583",
+  "segre_checked": 377,
+  "min_segre_h_val": "0.346339803592784",
+  "min_segre_h_pair": [
+    30,
+    30
+  ],
+  "bessel_J0_2sqrt10": "0.228843818614894"
+}
